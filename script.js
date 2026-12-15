@@ -1,64 +1,57 @@
 const btn = document.getElementById("btn");
 const formulario = document.getElementById("formulario");
-const textos = document.getElementById("textos");
-const lista = document.getElementById("lista");
-
+const inputTarefa = document.getElementById("textos");
+const listaTarefas = document.getElementById("lista");
 
 const STORAGE_KEY = "@lista_de_tarefas_script";
 
-
 let tarefas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
-
-
 function salvarTarefas() {
-
-
-    localStorage.setItem(STORAGE_KEY,"tarefa", tarefaJson);
-
+  const tarefaJson = JSON.stringify(tarefas);
+  localStorage.setItem(STORAGE_KEY, tarefaJson);
 }
 
-function adicionarTarefa() {
-    const novaTarefa = {
+function adicionarTarefa(texto) {
+  const novaTarefa = {
     id: Date.now(),
     texto: texto.trim(),
     concluida: false,
-};
+  };
 
-tarefas.push(novaTarefa);
-salvarTarefa();
-renderizarTarefa();
+  tarefas.push(novaTarefa);
+  salvarTarefas();
+  renderizarTarefas();
 }
 
 function alternarTarefa(id) {
-tarefas = tarefas.map((tarefa) =>
+  tarefas = tarefas.map((tarefa) =>
     tarefa.id === id ? { ...tarefa, concluida: !tarefa.concluida } : tarefa
-);
+  );
 
-salvarTarefas();
-renderizarTarefas();
+  salvarTarefas();
+  renderizarTarefas();
 }
 
-
 function removerTarefa(id) {
-tarefas = tarefas.filter((tarefa) => tarefa.id !== id);
+  tarefas = tarefas.filter((tarefa) => tarefa.id !== id);
 
-salvarTarefas();
-renderizarTarefas();
+  salvarTarefas();
+  renderizarTarefas();
 }
 
 function renderizarTarefas() {
-listaTarefas.innerHTML = "";
+  listaTarefas.innerHTML = "";
 
-if (tarefas.length === 0) {
+  if (tarefas.length === 0) {
     const aviso = document.createElement("li");
     aviso.className = "mensagem-vazia";
     aviso.textContent = "Nenhuma tarefa cadastrada no momento.";
     listaTarefas.appendChild(aviso);
     return;
-}
+  }
 
-tarefas.forEach((tarefa) => {
+  tarefas.forEach((tarefa) => {
     const li = document.createElement("li");
     li.className = "item-tarefa";
 
@@ -88,21 +81,21 @@ tarefas.forEach((tarefa) => {
     li.appendChild(label);
     li.appendChild(btnRemover);
     listaTarefas.appendChild(li);
-});
+  });
 }
 
-btn.addEventListener("submit", (evento) => {
-evento.preventDefault();
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
 
-const textoLimpo = inputTarefa.value.trim();
-if (!textoLimpo) {
+  const textoLimpo = inputTarefa.value.trim();
+  if (!textoLimpo) {
     inputTarefa.focus();
     return;
-}
+  }
 
-adicionarTarefa(textoLimpo);
-inputTarefa.value = "";
-inputTarefa.focus();
+  adicionarTarefa(textoLimpo);
+  inputTarefa.value = "";
+  inputTarefa.focus();
 });
 
 renderizarTarefas();

@@ -52,7 +52,7 @@ box-shadow: 0 0 0 3px rgba(247, 105, 105, 0.363);
 
 .btn{
     margin-left: 2px;
-    border-radius: 8px;
+    border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.2s ease, transform 0.1s ease;
     background-color: #539bff;
@@ -67,3 +67,14 @@ box-shadow: 0 0 0 3px rgba(247, 105, 105, 0.363);
     transform: scale(1.08);
 }
 
+.btn-remover {
+    background-color: rgb(139, 11, 11);
+    color: azure;
+    margin-left: 2px;
+    border: none;
+    border-radius: 4px;
+}
+
+.item-tarefa{
+    text-align: center;
+}
